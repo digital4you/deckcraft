@@ -1061,7 +1061,7 @@ fn symbol_font_draw_falls_back_to_ascii() {
 fn symbol_font_draw_tries_apple_alternatives() {
     // Apple's Symbol maps a few codes differently from Adobe: 0xA4 (fraction slash) to U+2044
     // instead of Adobe's U+2215, and 0xE1/0xF1 (angle brackets) to U+3008/U+3009 instead of
-    // U+2329/U+232A. When the installed face doesn't cover the Adobe character, the alternative is
+    // U+27E8/U+27E9. When the installed face doesn't cover the table's character, the alternative is
     // tried before giving up. Skipped without an installed Symbol face.
     let db = FontDb::global();
     if !db.has_family("Symbol") {
@@ -1069,7 +1069,7 @@ fn symbol_font_draw_tries_apple_alternatives() {
         return;
     }
     let face = db.face("Symbol", "Regular");
-    for &(code, adobe, alt) in &[(0xA4, '\u{2215}', '\u{2044}'), (0xE1, '\u{2329}', '\u{3008}'), (0xF1, '\u{232A}', '\u{3009}')] {
+    for &(code, adobe, alt) in &[(0xA4, '\u{2215}', '\u{2044}'), (0xE1, '\u{27E8}', '\u{3008}'), (0xF1, '\u{27E9}', '\u{3009}')] {
         let pua = char::from_u32(0xF000 | code).unwrap();
         let drawn = symbol_font_draw(&face, code);
         if face.covers(pua) {
@@ -1234,9 +1234,10 @@ fn symbol_unicode_table_covers_the_adobe_encoding() {
         (0xDF, 0x21D3),
         // 0xE0–0xF5: lozenge, angle brackets, summation, integral.
         (0xE0, 0x25CA),
-        (0xE1, 0x2329),
+        // The angle brackets are the mathematical ones, not Adobe's U+2329/U+232A (CJK brackets).
+        (0xE1, 0x27E8),
         (0xE5, 0x2211),
-        (0xF1, 0x232A),
+        (0xF1, 0x27E9),
         (0xF2, 0x222B),
         (0xF3, 0x2320),
         (0xF5, 0x2321),

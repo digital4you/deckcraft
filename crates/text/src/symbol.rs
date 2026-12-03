@@ -61,7 +61,9 @@ pub(crate) fn symbol_fallback_char(ch: char, sym: Option<&str>) -> Option<char> 
 /// instead — so a document's U+F0xx symbol characters must be remapped to them there (PowerPoint
 /// does the same against whatever the installed Symbol font covers). Only the non-ASCII, non-CUS
 /// entries are listed: printable ASCII passes through as its own code, and the CUS (Corporate Use
-/// Subarea) fragment glyphs have no standard Unicode point.
+/// Subarea) fragment glyphs have no standard Unicode point. The angle brackets (0xE1, 0xF1) are the
+/// mathematical ⟨ ⟩ (U+27E8/U+27E9) rather than Adobe's U+2329/U+232A: those are canonically the CJK
+/// brackets U+3008/U+3009, which a CJK face draws full width.
 pub(crate) const fn symbol_unicode(code: u32) -> Option<u32> {
     Some(match code {
         // 0x20–0x7E: the few mathematical ones among the ASCII-range characters.
@@ -193,9 +195,9 @@ pub(crate) const fn symbol_unicode(code: u32) -> Option<u32> {
         0xDF => 0x21D3,
         // 0xE0–0xF5: lozenge, angle brackets, summation, integral.
         0xE0 => 0x25CA,
-        0xE1 => 0x2329,
+        0xE1 => 0x27E8,
         0xE5 => 0x2211,
-        0xF1 => 0x232A,
+        0xF1 => 0x27E9,
         0xF2 => 0x222B,
         0xF3 => 0x2320,
         0xF5 => 0x2321,
@@ -204,9 +206,9 @@ pub(crate) const fn symbol_unicode(code: u32) -> Option<u32> {
 }
 
 /// Apple's Mac OS Symbol (which shares the Adobe layout) diverges from the Adobe table on a few
-/// codes: it maps the fraction slash to U+2044 and the angle brackets to U+3008/U+3009 instead of
-/// Adobe's U+2215/U+2329/U+232A. `symbol_font_draw` tries these alternatives after the Adobe
-/// mapping when the installed face doesn't cover the Adobe character. The additional Adobe aliases
+/// codes: it maps the fraction slash to U+2044 instead of Adobe's U+2215 and the angle brackets to
+/// U+3008/U+3009 instead of U+27E8/U+27E9. `symbol_font_draw` tries these alternatives after the
+/// table's character when the installed face doesn't cover that. The additional Adobe aliases
 /// for 0x44/0x57/0x6D (U+2206/U+2126/U+00B5) are not Apple alternatives and are deliberately absent.
 pub(crate) const fn symbol_unicode_alts(code: u32) -> &'static [u32] {
     match code {
