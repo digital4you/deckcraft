@@ -23,6 +23,8 @@ craft-drawingml = { git = "https://github.com/digital4you/craft-libs", rev = "ed
 craft-pptx = { git = "https://github.com/digital4you/craft-libs", rev = "edff4b111294c78b7edae314ae9190451eb12a03", version = "0.1.0" }
 # The craft facade: UI framework, platform, settings, window and the suite crates DeckCraft's UI uses.
 craft = { git = "https://github.com/digital4you/craft-libs", rev = "edff4b111294c78b7edae314ae9190451eb12a03", version = "0.1.0" }
+# Installed fonts: discovery, family/style lookup and loading (deckcraft-fonts).
+craft-font-catalog = { git = "https://github.com/digital4you/craft-libs", rev = "edff4b111294c78b7edae314ae9190451eb12a03", version = "0.1.0" }
 # Shared MCP stdio framing and protocol constants (craft-libs#778).
 craft-mcp-server = { git = "https://github.com/digital4you/craft-libs", rev = "edff4b111294c78b7edae314ae9190451eb12a03", version = "0.1.0" }
 # Nightly profile isolation, launch protocol, and security fence.

@@ -2496,7 +2496,7 @@ dependencies = [
 name = "deckcraft-fonts"
 version = "0.20.0"
 dependencies = [
- "craft",
+ "craft-font-catalog",
  "epaint_default_fonts",
  "harfrust 0.13.3",
  "kurbo",
