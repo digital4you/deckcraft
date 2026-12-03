@@ -48,9 +48,51 @@ pub(crate) fn symbol_fallback_char(ch: char, sym: Option<&str>) -> Option<char> 
         return Some(' ');
     }
     if sym.eq_ignore_ascii_case("symbol") {
-        return symbol_unicode(low).or_else(|| (0x21..=0x7E).contains(&low).then_some(low)).and_then(char::from_u32);
+        return symbol_real_char(low);
     }
     map_symbol_bullet(&ch.to_string(), Some(sym)).chars().next()
+}
+
+/// The character the Symbol font's code `code` (0x00–0xFF) shows, for drawing it without the font:
+/// its real Unicode ([`symbol_unicode`]), or the printable ASCII character itself when the table has
+/// no entry. `None` for the fragment glyphs, which have no standard Unicode character.
+fn symbol_real_char(code: u32) -> Option<char> {
+    symbol_unicode(code).or_else(|| (0x21..=0x7E).contains(&code).then_some(code)).and_then(char::from_u32)
+}
+
+/// The Unicode look-alike of a Wingdings arrow code (0xDF–0xF8): the wide-headed and the heavy
+/// arrows in eight directions, then the white arrows. Their own Unicode characters (U+1F868 and on,
+/// Supplemental Arrows-C) are missing from the common text faces; these arrows are in them.
+const fn wingdings_arrow(code: u32) -> Option<char> {
+    Some(match code {
+        0xDF => '\u{2190}',
+        0xE0 => '\u{2192}',
+        0xE1 => '\u{2191}',
+        0xE2 => '\u{2193}',
+        0xE3 => '\u{2196}',
+        0xE4 => '\u{2197}',
+        0xE5 => '\u{2199}',
+        0xE6 => '\u{2198}',
+        0xE7 => '\u{2B05}',
+        0xE8 => '\u{2794}',
+        0xE9 => '\u{2B06}',
+        0xEA => '\u{2B07}',
+        0xEB => '\u{2B09}',
+        0xEC => '\u{2B08}',
+        0xED => '\u{2B0B}',
+        0xEE => '\u{2B0A}',
+        0xEF => '\u{21E6}',
+        0xF0 => '\u{21E8}',
+        0xF1 => '\u{21E7}',
+        0xF2 => '\u{21E9}',
+        0xF3 => '\u{2B04}',
+        0xF4 => '\u{21F3}',
+        0xF5 => '\u{2B01}',
+        0xF6 => '\u{2B00}',
+        0xF7 => '\u{2B03}',
+        0xF8 => '\u{2B02}',
+        _ => return None,
+    })
 }
 
 /// The real-Unicode character the Symbol font's code `code` (0x00–0xFF) maps to, in the Adobe
@@ -282,7 +324,9 @@ pub fn symbol_char(face: &FontFace, font: &str, c: char) -> Option<char> {
     Some(symbol_font_char(face, &s, Some(font)).unwrap_or_else(|| map_symbol_bullet(&s, Some(font)).chars().next().unwrap_or('•')))
 }
 
-/// The Unicode bullet for a symbol-font bullet character (Wingdings, Symbol), or the character.
+/// The Unicode bullet for a symbol-font bullet character (Wingdings, Symbol), or the character. A
+/// Symbol code takes the character of the Symbol encoding (arrows, Greek, mathematical signs), a
+/// Wingdings arrow code the arrow that looks like it.
 pub fn map_symbol_bullet(c: &str, font: Option<&str>) -> String {
     let f = font.unwrap_or("").to_ascii_lowercase();
     let first = c.chars().next().unwrap_or('•');
@@ -332,9 +376,21 @@ pub fn map_symbol_bullet(c: &str, font: Option<&str>) -> String {
             };
             return m.to_string();
         }
+        // The font's own code (not a Unicode character that only shares its low byte).
+        if (first as u32) < 0x100 || ('\u{f000}'..='\u{f0ff}').contains(&first) {
+            let own = if f == "symbol" {
+                symbol_real_char(code)
+            } else if f.contains("wingdings") {
+                wingdings_arrow(code)
+            } else {
+                None
+            };
+            if let Some(c) = own {
+                return c.to_string();
+            }
+        }
         let m = match code {
             0x6d if f.starts_with("monotype sorts") => '○',
-            0xf0 if f.contains("wingdings") => '⇨',
             0xa7 => '▪',
             0xd8 => '➢',
             0xe8 => '➔',
