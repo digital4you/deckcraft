@@ -25,6 +25,8 @@ craft-pptx = { git = "https://github.com/digital4you/craft-libs", rev = "23322a4
 craft = { git = "https://github.com/digital4you/craft-libs", rev = "23322a4295e4f34164444fa22908faaaf0771198", version = "0.1.0" }
 # Installed fonts: discovery, family/style lookup and loading (deckcraft-fonts).
 craft-font-catalog = { git = "https://github.com/digital4you/craft-libs", rev = "23322a4295e4f34164444fa22908faaaf0771198", version = "0.1.0" }
+# List numbering (deckcraft-text's autonumbered bullets), without craft-text's default features.
+craft-text = { git = "https://github.com/digital4you/craft-libs", rev = "23322a4295e4f34164444fa22908faaaf0771198", version = "0.1.0", default-features = false }
 # Shared MCP stdio framing and protocol constants (craft-libs#778).
 craft-mcp-server = { git = "https://github.com/digital4you/craft-libs", rev = "23322a4295e4f34164444fa22908faaaf0771198", version = "0.1.0" }
 # Nightly profile isolation, launch protocol, and security fence.

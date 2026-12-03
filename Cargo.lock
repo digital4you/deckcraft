@@ -2640,7 +2640,7 @@ name = "deckcraft-text"
 version = "0.20.0"
 dependencies = [
  "chrono",
- "craft",
+ "craft-text",
  "deckcraft-color",
  "deckcraft-fonts",
  "deckcraft-geom",

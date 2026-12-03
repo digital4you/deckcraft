@@ -9,7 +9,7 @@ description = "DeckCraft text layout: runs to shaped glyph lines with bullets, i
 workspace = true
 
 [dependencies]
-craft = { workspace = true, features = ["text"] }
+craft-text = { workspace = true }
 deckcraft-model = { workspace = true }
 deckcraft-geom = { workspace = true }
 deckcraft-color = { workspace = true }
