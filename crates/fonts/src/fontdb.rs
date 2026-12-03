@@ -65,7 +65,8 @@ pub fn substitutes(family: &str) -> &'static [&'static str] {
         "simsun" | "nsimsun" | "宋体" | "新宋体" => &["Noto Sans Mono CJK SC", "Noto Serif CJK SC"],
         "microsoft yahei" | "微软雅黑" | "dengxian" | "dengxian light" | "等线" | "等线 light" => &["Noto Sans CJK SC", "Noto Serif CJK SC"],
         "mingliu" | "細明體" => &["Noto Sans Mono CJK TC", "Noto Serif CJK TC"],
-        "pmingliu" | "新細明體" | "microsoft jhenghei" | "微軟正黑體" => &["Noto Serif CJK TC", "Noto Sans CJK TC"],
+        "pmingliu" | "新細明體" => &["Noto Serif CJK TC", "Noto Sans CJK TC"],
+        "microsoft jhenghei" | "微軟正黑體" => &["Noto Sans CJK TC", "Noto Serif CJK TC"],
         "malgun gothic" | "맑은 고딕" => &["Noto Sans CJK KR"],
         "garamond" | "constantia" => &["Merriweather", "Liberation Serif", "Georgia"],
         "avenir" | "avenir next" | "futura" | "gill sans" | "gill sans mt" | "corbel" | "candara" => {
